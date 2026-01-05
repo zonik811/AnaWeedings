@@ -1,0 +1,235 @@
+.hero {
+    position: relative;
+    height: 50vh;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-champagne) 0%, var(--color-blush) 100%);
+}
+
+.heroOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(250, 249, 246, 0.5) 100%);
+}
+
+.heroContent {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: var(--spacing-lg);
+}
+
+.subtitle {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: var(--spacing-sm);
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 8vw, 5rem);
+    color: var(--color-charcoal);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Story Section */
+.story {
+    background: var(--color-cream);
+}
+
+.storyGrid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--spacing-2xl);
+    align-items: center;
+}
+
+.storyImage {
+    position: relative;
+}
+
+.imagePlaceholder {
+    aspect-ratio: 4/5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-champagne), var(--color-blush));
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.imagePlaceholder span {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.imagePlaceholder p {
+    color: var(--color-charcoal-light);
+}
+
+.storySubtitle {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: var(--spacing-sm);
+}
+
+.storyTitle {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    color: var(--color-charcoal);
+    margin-bottom: var(--spacing-lg);
+}
+
+.storyText {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--color-charcoal-light);
+    margin-bottom: var(--spacing-md);
+}
+
+.storyText:last-child {
+    margin-bottom: 0;
+}
+
+/* Stats Section */
+.stats {
+    background: var(--color-charcoal);
+    padding: var(--spacing-2xl) 0;
+}
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-lg);
+}
+
+.statItem {
+    text-align: center;
+}
+
+.statNumber {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+}
+
+.statLabel {
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Values Section */
+.values {
+    background: var(--color-white);
+}
+
+.valuesGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-lg);
+}
+
+.valueCard {
+    text-align: center;
+    padding: var(--spacing-lg);
+}
+
+.valueIcon {
+    display: block;
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.valueTitle {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    color: var(--color-charcoal);
+    margin-bottom: var(--spacing-sm);
+}
+
+.valueDescription {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-charcoal-light);
+}
+
+/* CTA */
+.cta {
+    background: var(--color-cream);
+    padding: var(--spacing-2xl) 0;
+    text-align: center;
+}
+
+.ctaTitle {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    color: var(--color-charcoal);
+    margin-bottom: var(--spacing-sm);
+}
+
+.ctaText {
+    font-size: 1.125rem;
+    color: var(--color-charcoal-light);
+    margin-bottom: var(--spacing-lg);
+}
+
+@media (max-width: 992px) {
+    .storyGrid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+    }
+
+    .imagePlaceholder {
+        aspect-ratio: 16/9;
+        max-height: 400px;
+    }
+
+    .statsGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-xl);
+    }
+
+    .valuesGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .statsGrid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .statNumber {
+        font-size: 2.5rem;
+    }
+
+    .valuesGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        height: 40vh;
+        min-height: 300px;
+    }
+}

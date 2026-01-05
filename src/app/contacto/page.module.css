@@ -1,0 +1,217 @@
+.hero {
+    position: relative;
+    height: 50vh;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-champagne) 0%, var(--color-blush) 100%);
+}
+
+.heroOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(250, 249, 246, 0.5) 100%);
+}
+
+.heroContent {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: var(--spacing-lg);
+}
+
+.subtitle {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: var(--spacing-sm);
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 8vw, 5rem);
+    color: var(--color-charcoal);
+    margin-bottom: var(--spacing-sm);
+}
+
+.description {
+    font-size: 1.125rem;
+    color: var(--color-charcoal-light);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Contact Section */
+.contact {
+    background: var(--color-cream);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--spacing-2xl);
+    align-items: start;
+}
+
+/* Form Section */
+.formSection {
+    background: var(--color-white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.formTitle {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    color: var(--color-charcoal);
+    margin-bottom: var(--spacing-xs);
+}
+
+.formSubtitle {
+    color: var(--color-charcoal-light);
+    margin-bottom: var(--spacing-lg);
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.submitBtn {
+    width: 100%;
+    margin-top: var(--spacing-sm);
+}
+
+.successMessage {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: var(--radius-md);
+    color: #2e7d32;
+    text-align: center;
+    font-weight: 500;
+}
+
+.errorMessage {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: rgba(244, 67, 54, 0.1);
+    border-radius: var(--radius-md);
+    color: #c62828;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Info Section */
+.infoSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.infoCard,
+.socialCard {
+    background: var(--color-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.infoTitle {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--color-charcoal);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--color-gold);
+}
+
+.infoItem {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.infoItem:last-child {
+    margin-bottom: 0;
+}
+
+.infoIcon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.infoItem strong {
+    display: block;
+    color: var(--color-charcoal);
+    margin-bottom: 0.25rem;
+}
+
+.infoItem p {
+    color: var(--color-charcoal-light);
+    font-size: 0.9375rem;
+    margin: 0;
+}
+
+.socialLinks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.socialLink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--color-charcoal);
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+.socialLink:hover {
+    color: var(--color-gold);
+}
+
+.socialLink::before {
+    content: '→';
+    color: var(--color-gold);
+}
+
+@media (max-width: 992px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .infoSection {
+        flex-direction: row;
+    }
+
+    .infoCard,
+    .socialCard {
+        flex: 1;
+    }
+}
+
+@media (max-width: 576px) {
+    .formRow {
+        grid-template-columns: 1fr;
+    }
+
+    .infoSection {
+        flex-direction: column;
+    }
+
+    .hero {
+        height: 40vh;
+        min-height: 300px;
+    }
+}

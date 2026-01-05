@@ -1,0 +1,112 @@
+.gallery {
+    background: var(--color-cream);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 280px);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.item {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+.item.large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-champagne), var(--color-blush));
+}
+
+.placeholderIcon {
+    font-size: 3rem;
+    opacity: 0.5;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--spacing-lg);
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    transform: translateY(100%);
+    transition: transform var(--transition-normal);
+}
+
+.item:hover .image {
+    transform: scale(1.05);
+}
+
+.item:hover .overlay {
+    transform: translateY(0);
+}
+
+.itemTitle {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--color-white);
+    margin-bottom: 0.25rem;
+}
+
+.itemCategory {
+    font-size: 0.875rem;
+    color: var(--color-gold-light);
+    text-transform: capitalize;
+}
+
+.cta {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 200px);
+    }
+
+    .item.large {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .item,
+    .item.large {
+        grid-column: span 1;
+        grid-row: span 1;
+        height: 250px;
+    }
+}
